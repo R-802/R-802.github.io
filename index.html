@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AIML339 Final Project Results Comparison</title>
+    <style>
+      :root {
+        --bg: #0e0e0e;
+        --fg: #f0f0f0;
+        --accent: #ffbe25;
+        --card-bg: #1a1a1a;
+        --border: #2e2e2e;
+        --success: #4ade80;
+        --danger: #f87171;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+      header {
+        text-align: center;
+        padding: 2rem 1rem 1rem;
+      }
+      h1 {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+      .subtitle {
+        color: #999;
+        margin: 0 0 1rem;
+        font-size: 1.1rem;
+      }
+      .instruction {
+        color: #666;
+        font-size: 0.95rem;
+        font-style: italic;
+        margin-top: 0.5rem;
+      }
+      .controls {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .sample-selector {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        background: var(--card-bg);
+        padding: 0.75rem 1.25rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+      .sample-selector label {
+        color: #aaa;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .sample-selector select {
+        background: #0e0e0e;
+        color: var(--fg);
+        border: 1px solid var(--border);
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+      }
+      .sample-selector select:hover {
+        border-color: var(--accent);
+      }
+      .comparison-container {
+        width: 90%;
+        max-width: 1400px;
+        margin-bottom: 3rem;
+      }
+      .amp-section {
+        margin-bottom: 3rem;
+      }
+      .amp-title {
+        font-size: 1.8rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-weight: 600;
+      }
+      .comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+      .comparison-card {
+        background: var(--card-bg);
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+      }
+      .comparison-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      }
+      .comparison-card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+      }
+      .comparison-card.real {
+        border-color: var(--success);
+        background: rgba(74, 222, 128, 0.05);
+      }
+      .comparison-card.real h2 {
+        color: var(--success);
+      }
+      .comparison-card.ai {
+        border-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.05);
+      }
+      .comparison-card.ai h2 {
+        color: #3b82f6;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .badge.real {
+        background: rgba(74, 222, 128, 0.2);
+        color: var(--success);
+      }
+      .badge.ai {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+      }
+      audio {
+        width: 100%;
+        margin-top: 1rem;
+        border-radius: 8px;
+      }
+      /* Removed audio control panel styling to avoid coloring */
+      .divider {
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--border),
+          transparent
+        );
+        margin: 3rem 0;
+      }
+      footer {
+        text-align: center;
+        color: #666;
+        font-size: 0.85rem;
+        padding: 2rem 0;
+        margin-top: auto;
+      }
+      @media (max-width: 768px) {
+        .comparison-grid {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>AIML339: Fine-tuning Results Comparison</h1>
+      <p class="subtitle">
+        <span>
+          The LSTM base model was trained on 30 minutes of audio data from 10
+          different virtual guitar amps.
+        </span>
+        <br />
+        <span>
+          Fine-tuning froze the first layer (60.8%) and trained the last two
+          (40.2%) on the following three target guitar amplifiers.
+        </span>
+        <br />
+        <span> Training took around 1 hour on an RTX 2070 GPU. </span>
+      </p>
+      <p class="instruction">
+        <span>
+          Click anywhere on a card to play its audio. Only one audio sample
+          plays at a time.
+        </span>
+        <br />
+        <span> Playback position syncs when switching between samples. </span>
+        <br />
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="sample-selector">
+        <label for="sampleSelect">🎵 Sample:</label>
+        <select id="sampleSelect">
+          <option value="sample1">Sample 1</option>
+          <option value="sample2">Sample 2</option>
+          <option value="sample3">Sample 3</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="comparison-container" id="comparisonContainer">
+      <!-- Comparison sections will be injected here -->
+    </div>
+
+    <footer>2025 AIML339 Final Project • Made by Shemaiah Rangitaawa</footer>
+
+    <script>
+      // Audio data structure
+      const audioData = {
+        sample1: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57.",
+            real: "audio_data/sample1/SR_sample1.wav",
+            ai: "audio_data/sample1/SR_sample1_pred.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Classic British clean/crunch tone. WaveNet Emulation (−30.46dB ESR)",
+            real: "audio_data/sample1/AC30_sample1.wav",
+            ai: "audio_data/sample1/AC30_sample1_pred.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (−20.97dB ESR)",
+            real: "audio_data/sample1/BE100_sample1.wav",
+            ai: "audio_data/sample1/BE100_sample1_pred.wav",
+          },
+        },
+        sample2: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57.",
+            real: "audio_data/sample2/SR_sample2.wav",
+            ai: "audio_data/sample2/SR_sample2_pred.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Classic British clean/crunch tone. WaveNet Emulation (−30.46dB ESR)",
+            real: "audio_data/sample2/AC30_sample2.wav",
+            ai: "audio_data/sample2/AC30_sample2_pred.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (−20.97dB ESR)",
+            real: "audio_data/sample2/BE100_sample2.wav",
+            ai: "audio_data/sample2/BE100_sample2_pred.wav",
+          },
+        },
+        sample3: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57.",
+            real: "audio_data/sample3/SR_sample3.wav",
+            ai: "audio_data/sample3/SR_sample3_pred.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Classic British clean/crunch tone. WaveNet Emulation (−30.46dB ESR)",
+            real: "audio_data/sample3/AC30_sample3.wav",
+            ai: "audio_data/sample3/AC30_sample3_pred.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (−20.97dB ESR)",
+            real: "audio_data/sample3/BE100_sample3.wav",
+            ai: "audio_data/sample3/BE100_sample3_pred.wav",
+          },
+        },
+      };
+
+      // DOM elements
+      const sampleSelect = document.getElementById("sampleSelect");
+      const comparisonContainer = document.getElementById(
+        "comparisonContainer"
+      );
+
+      let currentSample = "sample1";
+      let isPlaying = false; // Track if any audio is currently playing
+      let currentPlaybackTime = 0; // Track current playback position for syncing
+
+      // Initialize the app
+      function init() {
+        setupEventListeners();
+        renderAllComparisons();
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        sampleSelect.addEventListener("change", (e) => {
+          // Pause all audio before switching samples
+          pauseAllAudio();
+          currentPlaybackTime = 0; // Reset playback position for new sample
+          currentSample = e.target.value;
+          renderAllComparisons();
+        });
+      }
+
+      // Add event listeners to audio elements for single-playback enforcement
+      function setupAudioListeners() {
+        const allAudioElements = document.querySelectorAll("audio");
+
+        allAudioElements.forEach((audio) => {
+          // Add event listeners for single-playback enforcement
+          if (!audio.hasAttribute("data-listeners-added")) {
+            audio.addEventListener("play", () => {
+              isPlaying = true;
+              // Pause all other audio elements when this one starts playing
+              pauseAllOtherAudio(audio);
+            });
+
+            audio.addEventListener("pause", () => {
+              // Only set isPlaying to false if no other audio is playing
+              const anyPlaying = document
+                .querySelectorAll("audio")
+                .some((a) => !a.paused && !a.ended);
+              if (!anyPlaying) {
+                isPlaying = false;
+              }
+            });
+
+            // Track playback position for syncing
+            audio.addEventListener("timeupdate", () => {
+              if (!audio.paused && !audio.ended) {
+                currentPlaybackTime = audio.currentTime;
+              }
+            });
+
+            // Handle when audio ends
+            audio.addEventListener("ended", () => {
+              isPlaying = false;
+            });
+
+            audio.setAttribute("data-listeners-added", "true");
+          }
+        });
+      }
+
+      // Add click event listeners to comparison cards
+      function setupCardClickListeners() {
+        const allCards = document.querySelectorAll(".comparison-card");
+
+        allCards.forEach((card) => {
+          // Remove existing listeners to avoid duplicates
+          card.removeEventListener("click", handleCardClick);
+
+          // Add click listener
+          card.addEventListener("click", handleCardClick);
+        });
+      }
+
+      // Handle card click to play/pause audio with position syncing
+      function handleCardClick(event) {
+        const card = event.currentTarget;
+        const audio = card.querySelector("audio");
+
+        if (audio) {
+          // If audio is playing, pause it
+          if (!audio.paused && !audio.ended) {
+            audio.pause();
+          } else {
+            // If audio is paused, stopped, or ended, sync position and play it
+            // Reset to beginning if audio has ended
+            if (audio.ended) {
+              audio.currentTime = 0;
+            } else {
+              // Set the current playback position for paused audio
+              audio.currentTime = currentPlaybackTime;
+            }
+
+            // Play the audio (this will trigger the play event which pauses other audio)
+            audio.play().catch((e) => {
+              console.log("Playback error:", e);
+            });
+          }
+        }
+      }
+
+      // Pause all audio elements
+      function pauseAllAudio() {
+        const allAudioElements = document.querySelectorAll("audio");
+        allAudioElements.forEach((audio) => {
+          if (!audio.paused) {
+            audio.pause();
+          }
+        });
+        isPlaying = false;
+      }
+
+      // Pause all audio elements except the one that just started playing
+      function pauseAllOtherAudio(currentAudio) {
+        const allAudioElements = document.querySelectorAll("audio");
+        allAudioElements.forEach((audio) => {
+          if (audio !== currentAudio && !audio.paused) {
+            audio.pause();
+          }
+        });
+      }
+
+      // Render all amp comparisons
+      function renderAllComparisons() {
+        const amps = audioData[currentSample];
+        const ampNames = Object.keys(amps);
+
+        comparisonContainer.innerHTML = ampNames
+          .map((ampKey, index) => {
+            const amp = amps[ampKey];
+
+            return `
+              <div class="amp-section">
+                <h2 class="amp-title">${amp.name}</h2>
+                <p style="text-align: center; color: #999; margin-bottom: 2rem;">${
+                  amp.description
+                }</p>
+                <div class="comparison-grid">
+                  <div class="comparison-card real">
+                    <h2>
+                      <span>🎸 Ground Truth</span>
+                      <span class="badge real">Original</span>
+                    </h2>
+                    <audio controls preload="metadata">
+                      <source src="${amp.real}" type="audio/wav">
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                  <div class="comparison-card ai">
+                    <h2>
+                      <span>🤖 Fine-tuned LSTM Model</span>
+                      <span class="badge ai">Prediction</span>
+                    </h2>
+                    <audio controls preload="metadata">
+                      <source src="${amp.ai}" type="audio/wav">
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                </div>
+              </div>
+              ${
+                index < ampNames.length - 1 ? '<div class="divider"></div>' : ""
+              }
+            `;
+          })
+          .join("");
+
+        // Add event listeners to audio elements and cards
+        setTimeout(() => {
+          setupAudioListeners();
+          setupCardClickListeners();
+        }, 100);
+      }
+
+      // Initialize the application
+      init();
+    </script>
+  </body>
+</html>
