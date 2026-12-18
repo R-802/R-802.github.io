@@ -1,6 +1,764 @@
-<!doctype html>
-<meta charset="utf-8">
-<title>AARC</title>
-<meta http-equiv="refresh" content="0; url=https://example.com/where-it-goes-now">
-<link rel="canonical" href="https://example.com/where-it-goes-now">
-<p><a href="https://example.com/where-it-goes-now">Continue</a></p>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capstone Project Results Comparison</title>
+    <style>
+      :root {
+        --bg: #0e0e0e;
+        --fg: #f0f0f0;
+        --accent: #ffbe25;
+        --card-bg: #1a1a1a;
+        --border: #2e2e2e;
+        --success: #4ade80;
+        --danger: #f87171;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: radial-gradient(
+            1200px 800px at 10% -10%,
+            rgba(255, 190, 37, 0.08),
+            transparent 60%
+          ),
+          radial-gradient(
+            1000px 600px at 90% -20%,
+            rgba(59, 130, 246, 0.06),
+            transparent 60%
+          ),
+          var(--bg);
+        color: var(--fg);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+      header {
+        text-align: center;
+        padding: 2.75rem 1rem 1.25rem;
+      }
+      h1 {
+        font-size: 3.6rem;
+        color: #e6e6e6;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+      }
+      .subtitle {
+        color: #b3b3b3;
+        margin: 0 0 1.1rem;
+        font-size: 1.06rem;
+        line-height: 1.6;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .instruction {
+        color: #666;
+        font-size: 0.95rem;
+        font-style: italic;
+        margin-top: 0.5rem;
+      }
+      .explainer {
+        margin: 2rem 0 1.5rem;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .explainer-content {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 1rem;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .explainer-section {
+        background: rgba(26, 26, 26, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 1.25rem;
+        backdrop-filter: blur(8px);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .explainer-section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .explainer-section h3 {
+        color: var(--accent);
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0 0 0.75rem 0;
+        letter-spacing: 0.3px;
+      }
+      .explainer-section p {
+        color: #c0c0c0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+      .controls {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-bottom: 2.6rem;
+        flex-wrap: wrap;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        padding: 0.75rem 1rem;
+        backdrop-filter: saturate(120%) blur(6px);
+        background: linear-gradient(
+          to bottom,
+          rgba(14, 14, 14, 0.85),
+          rgba(14, 14, 14, 0.6)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .sample-selector {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        background: var(--card-bg);
+        padding: 0.8rem 1.25rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      }
+      .sample-selector label {
+        color: #aaa;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .sample-selector select {
+        background: #0e0e0e;
+        color: var(--fg);
+        border: 1px solid var(--border);
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+      }
+      .sample-selector select:hover {
+        border-color: var(--accent);
+      }
+      .sync-toggle {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        background: var(--card-bg);
+        padding: 0.75rem 1.25rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: border-color 0.2s;
+      }
+      .sync-toggle:hover {
+        border-color: var(--accent);
+      }
+      .sync-toggle input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+      .sync-toggle label {
+        color: #aaa;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .comparison-container {
+        width: min(92%, 1320px);
+        margin-bottom: 3rem;
+      }
+      .amp-section {
+        margin-bottom: 3rem;
+      }
+      .amp-title {
+        font-size: 1.85rem;
+        color: #e0e0e0;
+        margin-bottom: 0.4rem;
+        text-align: center;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+      .comparison-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.5rem;
+        transition: transform 180ms ease, box-shadow 180ms ease,
+          border-color 180ms ease;
+        cursor: pointer;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      .comparison-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .comparison-card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+      }
+      .comparison-card.real {
+        border-color: var(--success);
+        background: rgba(74, 222, 128, 0.05);
+      }
+      .comparison-card.real h2 {
+        color: var(--success);
+      }
+      .comparison-card.ai {
+        border-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.05);
+      }
+      .comparison-card.ai h2 {
+        color: #3b82f6;
+      }
+      .comparison-card.lora {
+        border-color: #a855f7;
+        background: rgba(168, 85, 247, 0.05);
+      }
+      .comparison-card.lora h2 {
+        color: #a855f7;
+      }
+      .comparison-card.hybrid {
+        border-color: #fbbf24;
+        background: rgba(251, 191, 36, 0.05);
+      }
+      .comparison-card.hybrid h2 {
+        color: #fbbf24;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .badge.real {
+        background: rgba(74, 222, 128, 0.2);
+        color: var(--success);
+      }
+      .badge.ai {
+        background: rgba(59, 130, 246, 0.2);
+        color: #3b82f6;
+      }
+      .badge.lora {
+        background: rgba(168, 85, 247, 0.2);
+        color: #a855f7;
+      }
+      .badge.hybrid {
+        background: rgba(251, 191, 36, 0.2);
+        color: #fbbf24;
+      }
+      audio {
+        width: 100%;
+        margin-top: 1rem;
+        border-radius: 8px;
+      }
+      /* Removed audio control panel styling to avoid coloring */
+      .divider {
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--border),
+          transparent
+        );
+        margin: 3rem 0;
+      }
+      footer {
+        text-align: center;
+        color: #666;
+        font-size: 0.85rem;
+        padding: 2rem 0;
+        margin-top: auto;
+      }
+      @media (max-width: 768px) {
+        .comparison-grid {
+          grid-template-columns: 1fr;
+        }
+        .explainer-content {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+        h1 {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>AIML339 Project Results Comparison</h1>
+      <div class="explainer">
+        <div class="explainer-content">
+          <div class="explainer-section">
+            <h3>🧠 Model Architecture</h3>
+            <p>
+              The base model is a 3-layer LSTM (32 units each, 26.1k
+              parameters), trained on 30 minutes of audio from 10 virtual
+              amplifiers.
+            </p>
+          </div>
+          <div class="explainer-section">
+            <h3>⚡ Fine-Tuning</h3>
+            <p>
+              During fine-tuning, the first layer (60.8% of the model) was
+              frozen. The last two layers (40.2%) were trained on three target
+              amps.
+            </p>
+          </div>
+          <div class="explainer-section">
+            <h3>🧩 LoRA</h3>
+            <p>
+              Adapters were trained for the input-to-hidden and hidden-to-hidden
+              layers of the base model then merged to form the LoRA models.
+            </p>
+          </div>
+          <div class="explainer-section">
+            <h3>🧪 Hybrid Model</h3>
+            <p>
+              The hybrid model uses a 33-parameter MLP between two FIR filters,
+              trained with a 1-second sine sweep of the target amp.
+            </p>
+          </div>
+        </div>
+      </div>
+      <p class="instruction">
+        <span>
+          Click anywhere on a card to play its audio. Only one audio sample
+          plays at a time.
+        </span>
+        <br />
+        <span> Playback position syncs when switching between samples. </span>
+        <br />
+      </p>
+    </header>
+
+    <div class="controls">
+      <div class="sample-selector">
+        <label for="sampleSelect">🎵 Sample:</label>
+        <select id="sampleSelect">
+          <option value="sample1">Sample 1</option>
+          <option value="sample2">Sample 2</option>
+          <option value="sample3">Sample 3</option>
+          <option value="sample4">Sample 4</option>
+          <option value="sample5">Sample 5</option>
+        </select>
+      </div>
+      <div class="sync-toggle" onclick="toggleSync()">
+        <input type="checkbox" id="syncToggle" checked />
+        <label for="syncToggle">🔄 Sync Playback</label>
+      </div>
+    </div>
+
+    <div class="comparison-container" id="comparisonContainer">
+      <!-- Comparison sections will be injected here -->
+    </div>
+
+    <footer>2025 AIML339 Capstone Project • Made by Shemaiah</footer>
+
+    <script>
+      // Audio data structure
+      const audioData = {
+        sample1: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57",
+            real: "audio_data_normalised/sample1/SR_sample1.wav",
+            ai: "audio_data_normalised/sample1/SR_sample1_pred.wav",
+            lora: "audio_data_normalised/sample1/SR_sample1_lora.wav",
+            hybrid: "audio_data_normalised/sample1/SR_sample1_wh.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Mid-gain crunch tone. WaveNet Emulation (-30.46dB ESR)",
+            real: "audio_data_normalised/sample1/AC30_sample1.wav",
+            ai: "audio_data_normalised/sample1/AC30_sample1_pred.wav",
+            lora: "audio_data_normalised/sample1/AC30_sample1_lora.wav",
+            hybrid: "audio_data_normalised/sample1/AC30_sample1_wh.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (-20.97dB ESR)",
+            real: "audio_data_normalised/sample1/BE100_sample1.wav",
+            ai: "audio_data_normalised/sample1/BE100_sample1_pred.wav",
+            lora: "audio_data_normalised/sample1/BE100_sample1_lora.wav",
+            hybrid: "audio_data_normalised/sample1/BE100_sample1_wh.wav",
+          },
+        },
+        sample2: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57",
+            real: "audio_data_normalised/sample2/SR_sample2.wav",
+            ai: "audio_data_normalised/sample2/SR_sample2_pred.wav",
+            lora: "audio_data_normalised/sample2/SR_sample2_lora.wav",
+            hybrid: "audio_data_normalised/sample2/SR_sample2_wh.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Mid-gain crunch tone. WaveNet Emulation (-30.46dB ESR)",
+            real: "audio_data_normalised/sample2/AC30_sample2.wav",
+            ai: "audio_data_normalised/sample2/AC30_sample2_pred.wav",
+            lora: "audio_data_normalised/sample2/AC30_sample2_lora.wav",
+            hybrid: "audio_data_normalised/sample2/AC30_sample2_wh.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (-20.97dB ESR)",
+            real: "audio_data_normalised/sample2/BE100_sample2.wav",
+            ai: "audio_data_normalised/sample2/BE100_sample2_pred.wav",
+            lora: "audio_data_normalised/sample2/BE100_sample2_lora.wav",
+            hybrid: "audio_data_normalised/sample2/BE100_sample2_wh.wav",
+          },
+        },
+        sample3: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57",
+            real: "audio_data_normalised/sample3/SR_sample3.wav",
+            ai: "audio_data_normalised/sample3/SR_sample3_finetuned.wav",
+            lora: "audio_data_normalised/sample3/SR_sample3_lora.wav",
+            hybrid: "audio_data_normalised/sample3/SR_sample3_wh.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Mid-gain crunch tone. WaveNet Emulation (-30.46dB ESR)",
+            real: "audio_data_normalised/sample3/AC30_sample3.wav",
+            ai: "audio_data_normalised/sample3/AC30_sample3_finetuned.wav",
+            lora: "audio_data_normalised/sample3/AC30_sample3_lora.wav",
+            hybrid: "audio_data_normalised/sample3/AC30_sample3_wh.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (-20.97dB ESR)",
+            real: "audio_data_normalised/sample3/BE100_sample3.wav",
+            ai: "audio_data_normalised/sample3/BE100_sample3_finetuned.wav",
+            lora: "audio_data_normalised/sample3/BE100_sample3_lora.wav",
+            hybrid: "audio_data_normalised/sample3/BE100_sample3_wh.wav",
+          },
+        },
+        sample4: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57",
+            real: "audio_data_normalised/sample4/SR_sample4.wav",
+            ai: "audio_data_normalised/sample4/SR_sample4_finetuned.wav",
+            lora: "audio_data_normalised/sample4/SR_sample4_lora.wav",
+            hybrid: "audio_data_normalised/sample4/SR_sample4_wh.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Mid-gain crunch tone. WaveNet Emulation (-30.46dB ESR)",
+            real: "audio_data_normalised/sample4/AC30_sample4.wav",
+            ai: "audio_data_normalised/sample4/AC30_sample4_finetuned.wav",
+            lora: "audio_data_normalised/sample4/AC30_sample4_lora.wav",
+            hybrid: "audio_data_normalised/sample4/AC30_sample4_wh.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (-20.97dB ESR)",
+            real: "audio_data_normalised/sample4/BE100_sample4.wav",
+            ai: "audio_data_normalised/sample4/BE100_sample4_finetuned.wav",
+            lora: "audio_data_normalised/sample4/BE100_sample4_lora.wav",
+            hybrid: "audio_data_normalised/sample4/BE100_sample4_wh.wav",
+          },
+        },
+        sample5: {
+          SR: {
+            name: "1965 Fender Super Reverb",
+            description:
+              "Clean low distortion tone. Real amplifier, recorded with an SM57",
+            real: "audio_data_normalised/sample5/SR_sample5.wav",
+            ai: "audio_data_normalised/sample5/SR_sample5_finetune.wav",
+            lora: "audio_data_normalised/sample5/SR_sample5_lora.wav",
+            hybrid: "audio_data_normalised/sample5/SR_sample5_wh.wav",
+          },
+          AC30: {
+            name: "Vox AC30",
+            description:
+              "Mid-gain crunch tone. WaveNet Emulation (-30.46dB ESR)",
+            real: "audio_data_normalised/sample5/AC30_sample5.wav",
+            ai: "audio_data_normalised/sample5/AC30_sample5_finetuned.wav",
+            lora: "audio_data_normalised/sample5/AC30_sample5_lora.wav",
+            hybrid: "audio_data_normalised/sample5/AC30_sample5_wh.wav",
+          },
+          BE100: {
+            name: "Friedman BE100",
+            description:
+              "High-gain modern rock tone. WaveNet Emulation (-20.97dB ESR)",
+            real: "audio_data_normalised/sample5/BE100_sample5.wav",
+            ai: "audio_data_normalised/sample5/BE100_sample5_finetuned.wav",
+            lora: "audio_data_normalised/sample5/BE100_sample5_lora.wav",
+            hybrid: "audio_data_normalised/sample5/BE100_sample5_wh.wav",
+          },
+        },
+      };
+
+      // DOM elements
+      const sampleSelect = document.getElementById("sampleSelect");
+      const comparisonContainer = document.getElementById(
+        "comparisonContainer"
+      );
+
+      let currentSample = "sample1";
+      let isPlaying = false; // Track if any audio is currently playing
+      let currentPlaybackTime = 0; // Track current playback position for syncing
+      let syncEnabled = true; // Track sync setting
+
+      // Initialize the app
+      function init() {
+        setupEventListeners();
+        renderAllComparisons();
+      }
+
+      // Setup event listeners
+      function setupEventListeners() {
+        sampleSelect.addEventListener("change", (e) => {
+          // Pause all audio before switching samples
+          pauseAllAudio();
+          if (syncEnabled) {
+            currentPlaybackTime = 0; // Reset playback position for new sample
+          }
+          currentSample = e.target.value;
+          renderAllComparisons();
+        });
+      }
+
+      // Toggle sync functionality
+      function toggleSync() {
+        const checkbox = document.getElementById("syncToggle");
+        syncEnabled = checkbox.checked;
+        if (!syncEnabled) {
+          currentPlaybackTime = 0; // Reset sync position when disabled
+        }
+      }
+
+      // Add event listeners to audio elements for single-playback enforcement
+      function setupAudioListeners() {
+        const allAudioElements = document.querySelectorAll("audio");
+
+        allAudioElements.forEach((audio) => {
+          // Add event listeners for single-playback enforcement
+          if (!audio.hasAttribute("data-listeners-added")) {
+            audio.addEventListener("play", () => {
+              isPlaying = true;
+              // Pause all other audio elements when this one starts playing
+              pauseAllOtherAudio(audio);
+            });
+
+            audio.addEventListener("pause", () => {
+              // Only set isPlaying to false if no other audio is playing
+              const anyPlaying = document
+                .querySelectorAll("audio")
+                .some((a) => !a.paused && !a.ended);
+              if (!anyPlaying) {
+                isPlaying = false;
+              }
+            });
+
+            // Track playback position for syncing
+            audio.addEventListener("timeupdate", () => {
+              if (!audio.paused && !audio.ended && syncEnabled) {
+                currentPlaybackTime = audio.currentTime;
+              }
+            });
+
+            // Handle when audio ends
+            audio.addEventListener("ended", () => {
+              isPlaying = false;
+            });
+
+            audio.setAttribute("data-listeners-added", "true");
+          }
+        });
+      }
+
+      // Add click event listeners to comparison cards
+      function setupCardClickListeners() {
+        const allCards = document.querySelectorAll(".comparison-card");
+
+        allCards.forEach((card) => {
+          // Remove existing listeners to avoid duplicates
+          card.removeEventListener("click", handleCardClick);
+
+          // Add click listener
+          card.addEventListener("click", handleCardClick);
+        });
+      }
+
+      // Handle card click to play/pause audio with position syncing
+      function handleCardClick(event) {
+        const card = event.currentTarget;
+        const audio = card.querySelector("audio");
+
+        if (audio) {
+          // If audio is playing, pause it
+          if (!audio.paused && !audio.ended) {
+            audio.pause();
+          } else {
+            // If audio is paused, stopped, or ended, sync position and play it
+            // Reset to beginning if audio has ended
+            if (audio.ended) {
+              audio.currentTime = 0;
+            } else if (syncEnabled) {
+              // Set the current playback position for paused audio (only if sync enabled)
+              audio.currentTime = currentPlaybackTime;
+            }
+
+            // Play the audio (this will trigger the play event which pauses other audio)
+            audio.play().catch((e) => {
+              console.log("Playback error:", e);
+            });
+          }
+        }
+      }
+
+      // Pause all audio elements
+      function pauseAllAudio() {
+        const allAudioElements = document.querySelectorAll("audio");
+        allAudioElements.forEach((audio) => {
+          if (!audio.paused) {
+            audio.pause();
+          }
+        });
+        isPlaying = false;
+      }
+
+      // Pause all audio elements except the one that just started playing
+      function pauseAllOtherAudio(currentAudio) {
+        const allAudioElements = document.querySelectorAll("audio");
+        allAudioElements.forEach((audio) => {
+          if (audio !== currentAudio && !audio.paused) {
+            audio.pause();
+          }
+        });
+      }
+
+      // Render all amp comparisons
+      function renderAllComparisons() {
+        const amps = audioData[currentSample];
+        const ampNames = Object.keys(amps);
+
+        comparisonContainer.innerHTML = ampNames
+          .map((ampKey, index) => {
+            const amp = amps[ampKey];
+
+            return `
+              <div class="amp-section">
+                <h2 class="amp-title">${amp.name}</h2>
+                <p style="text-align: center; color: #999; margin-bottom: 2rem;">${
+                  amp.description
+                }</p>
+                <div class="comparison-grid">
+                  <div class="comparison-card real">
+                    <h2>
+                      <span>🎸 Ground Truth</span>
+                      <span class="badge real">Original</span>
+                    </h2>
+                    <audio controls preload="metadata">
+                      <source src="${amp.real}" type="audio/wav">
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                  <div class="comparison-card ai">
+                    <h2>
+                      <span>🤖 LSTM</span>
+                      <span class="badge ai">Fine-tuned</span>
+                    </h2>
+                    <audio controls preload="metadata">
+                      <source src="${amp.ai}" type="audio/wav">
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                  ${
+                    amp.lora
+                      ? `
+                  <div class="comparison-card lora">
+                    <h2>
+                      <span>🧩 LSTM</span>
+                      <span class="badge lora">LoRA</span>
+                    </h2>
+                    <audio controls preload="metadata">
+                      <source src="${amp.lora}" type="audio/wav">
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                  `
+                      : ""
+                  }
+                  ${
+                    amp.hybrid
+                      ? `
+                  <div class="comparison-card hybrid">
+                    <h2>
+                      <span>🧪 Hybrid</span>
+                      <span class="badge hybrid">FIR→MLP→FIR</span>
+                    </h2>
+                    <audio controls preload="metadata">
+                      <source src="${amp.hybrid}" type="audio/wav">
+                      Your browser does not support the audio element.
+                    </audio>
+                  </div>
+                  `
+                      : ""
+                  }
+                </div>
+              </div>
+              ${
+                index < ampNames.length - 1 ? '<div class="divider"></div>' : ""
+              }
+            `;
+          })
+          .join("");
+
+        // Add event listeners to audio elements and cards
+        setTimeout(() => {
+          setupAudioListeners();
+          setupCardClickListeners();
+        }, 100);
+      }
+
+      // Initialize the application
+      init();
+    </script>
+  </body>
+</html>
